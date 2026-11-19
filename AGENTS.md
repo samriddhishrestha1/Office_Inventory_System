@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules (Office Inventory Management System)
+
+- All app data lives in the browser store `src/lib/inventory/store.ts` (localStorage key `oims-v2`, same as the original live site) — keeps the existing data store; no backend is connected.
+- Business rules are pure reducers in `src/lib/inventory/logic.ts`; every mutating action checks the signed-in role via `ACTION_ACCESS`, and pages are gated by `PAGE_ACCESS` in the app shell — so permissions are enforced in data actions, not only hidden in the UI.
+- `item.quantity` means units available in the store; issued units come from issue records (`outstanding()`), repair units from open maintenance records — never store derived counts.
+- Report rows are built by `src/lib/reports.ts` from live state so screen, CSV, Excel and PDF stay identical.
+- The app shell (sidebar, header, notifications, access guard) wraps routes in `__root.tsx`; `/login` renders bare.
+- Quick-action links open forms via a `?new=1` search param that is cleared when the form closes (reading it on mount is reliable after a hard reload).
