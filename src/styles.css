@@ -79,8 +79,55 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-:root {
-  --radius: 0.75rem;
+:root, .dark {
+  color-scheme: dark;
+  --radius: 0.625rem;
+  --background: oklch(17% 0.025 185);
+  --foreground: oklch(93% 0.012 165);
+  --card: oklch(21.5% 0.028 185);
+  --card-foreground: oklch(93% 0.012 165);
+  --popover: oklch(23% 0.03 185);
+  --popover-foreground: oklch(93% 0.012 165);
+  --primary: oklch(82% 0.19 145);
+  --primary-foreground: oklch(20% 0.045 170);
+  --secondary: oklch(26% 0.035 185);
+  --secondary-foreground: oklch(92% 0.02 165);
+  --muted: oklch(25% 0.025 185);
+  --muted-foreground: oklch(68% 0.025 180);
+  --accent: oklch(29% 0.055 165);
+  --accent-foreground: oklch(86% 0.15 145);
+  --destructive: oklch(68% 0.19 25);
+  --destructive-foreground: oklch(98% 0 0);
+  --success: oklch(78% 0.17 150);
+  --success-foreground: oklch(20% 0.045 170);
+  --warning: oklch(82% 0.15 85);
+  --warning-foreground: oklch(22% 0.04 170);
+  --info: oklch(75% 0.11 220);
+  --border: oklch(31% 0.03 185);
+  --input: oklch(34% 0.035 185);
+  --ring: oklch(82% 0.19 145);
+  --chart-1: oklch(82% 0.19 145);
+  --chart-2: oklch(72% 0.12 190);
+  --chart-3: oklch(65% 0.13 165);
+  --chart-4: oklch(75% 0.11 220);
+  --chart-5: oklch(82% 0.15 85);
+  --sidebar: oklch(19% 0.03 185);
+  --sidebar-foreground: oklch(72% 0.025 180);
+  --sidebar-primary: oklch(82% 0.19 145);
+  --sidebar-primary-foreground: oklch(20% 0.045 170);
+  --sidebar-accent: oklch(27% 0.055 165);
+  --sidebar-accent-foreground: oklch(82% 0.19 145);
+  --sidebar-border: oklch(29% 0.03 185);
+  --sidebar-ring: oklch(82% 0.19 145);
+  --card-shadow: 0 10px 30px -12px oklch(8% 0.03 185 / 0.45);
+  --gradient-workspace: radial-gradient(ellipse 70% 45% at 85% 0%, oklch(70% 0.16 155 / 0.16), transparent 70%), radial-gradient(ellipse 50% 40% at 0% 100%, oklch(55% 0.1 210 / 0.08), transparent 75%);
+}
+
+/* Preserve the original sign-in screen while the signed-in workspace uses the new theme. */
+.login-legacy {
+  color-scheme: light;
+  background-color: var(--background);
+  color: var(--foreground);
   --background: oklch(97.5% 0.004 250);
   --foreground: oklch(22% 0.04 262);
   --card: oklch(100% 0 0);
@@ -105,11 +152,6 @@
   --border: oklch(91% 0.01 255);
   --input: oklch(90% 0.012 255);
   --ring: oklch(55% 0.13 258);
-  --chart-1: oklch(30% 0.09 262);
-  --chart-2: oklch(55% 0.13 255);
-  --chart-3: oklch(72% 0.09 240);
-  --chart-4: oklch(65% 0.12 190);
-  --chart-5: oklch(72% 0.16 65);
   --sidebar: oklch(24% 0.07 263);
   --sidebar-foreground: oklch(86% 0.02 255);
   --sidebar-primary: oklch(98% 0.005 250);
@@ -121,45 +163,10 @@
   --card-shadow: 0 1px 2px oklch(22% 0.04 262 / 0.04), 0 1px 3px oklch(22% 0.04 262 / 0.06);
 }
 
-.dark {
-  --background: oklch(12.9% 0.042 264.695);
-  --foreground: oklch(98.4% 0.003 247.858);
-  --card: oklch(20.8% 0.042 265.755);
-  --card-foreground: oklch(98.4% 0.003 247.858);
-  --popover: oklch(20.8% 0.042 265.755);
-  --popover-foreground: oklch(98.4% 0.003 247.858);
-  --primary: oklch(92.9% 0.013 255.508);
-  --primary-foreground: oklch(20.8% 0.042 265.755);
-  --secondary: oklch(27.9% 0.041 260.031);
-  --secondary-foreground: oklch(98.4% 0.003 247.858);
-  --muted: oklch(27.9% 0.041 260.031);
-  --muted-foreground: oklch(70.4% 0.04 256.788);
-  --accent: oklch(27.9% 0.041 260.031);
-  --accent-foreground: oklch(98.4% 0.003 247.858);
-  --destructive: oklch(70.4% 0.191 22.216);
-  --destructive-foreground: oklch(98.4% 0.003 247.858);
-  --success: oklch(70% 0.14 155);
-  --success-foreground: oklch(20% 0.04 262);
-  --warning: oklch(78% 0.15 70);
-  --warning-foreground: oklch(20% 0.04 262);
-  --info: oklch(70% 0.13 255);
-  --border: oklch(100% 0 0 / 10%);
-  --input: oklch(100% 0 0 / 15%);
-  --ring: oklch(55.1% 0.027 264.364);
-  --chart-1: oklch(48.8% 0.243 264.376);
-  --chart-2: oklch(69.6% 0.17 162.48);
-  --chart-3: oklch(76.9% 0.188 70.08);
-  --chart-4: oklch(62.7% 0.265 303.9);
-  --chart-5: oklch(64.5% 0.246 16.439);
-  --sidebar: oklch(20.8% 0.042 265.755);
-  --sidebar-foreground: oklch(98.4% 0.003 247.858);
-  --sidebar-primary: oklch(48.8% 0.243 264.376);
-  --sidebar-primary-foreground: oklch(98.4% 0.003 247.858);
-  --sidebar-accent: oklch(27.9% 0.041 260.031);
-  --sidebar-accent-foreground: oklch(98.4% 0.003 247.858);
-  --sidebar-border: oklch(100% 0 0 / 10%);
-  --sidebar-ring: oklch(55.1% 0.027 264.364);
-  --card-shadow: 0 1px 2px oklch(0% 0 0 / 0.3);
+@utility workspace-surface {
+  background-color: var(--background);
+  background-image: var(--gradient-workspace);
+  background-repeat: no-repeat;
 }
 
 @layer base {

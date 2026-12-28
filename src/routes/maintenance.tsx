@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { CircleCheck, Clock, Download, History, Plus, Wallet, Wrench } from "lucide-react";
+import { Download, History, Plus, Wrench } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -120,10 +120,10 @@ function Page() {
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Pending" value={s.maintenance.filter((r) => r.status === "Pending").length} hint="Awaiting repair" icon={Clock} tone="warning" />
-        <StatCard label="Under Repair" value={s.maintenance.filter((r) => r.status === "Under Repair").length} hint="With technician / vendor" icon={Wrench} tone="info" />
-        <StatCard label="Repaired" value={s.maintenance.filter((r) => r.status === "Repaired").length} hint="Returned to stock" icon={CircleCheck} tone="success" />
-        <StatCard label="Total repair cost" value={formatMoney(s.maintenance.reduce((t, r) => t + r.cost, 0))} hint={`${s.maintenance.length} requests`} icon={Wallet} />
+        <StatCard label="Pending" value={s.maintenance.filter((r) => r.status === "Pending").length} hint="Awaiting repair" tone="warning" />
+        <StatCard label="Under Repair" value={s.maintenance.filter((r) => r.status === "Under Repair").length} hint="With technician / vendor" tone="info" />
+        <StatCard label="Repaired" value={s.maintenance.filter((r) => r.status === "Repaired").length} hint="Returned to stock" tone="success" />
+        <StatCard label="Total repair cost" value={formatMoney(s.maintenance.reduce((t, r) => t + r.cost, 0))} hint={`${s.maintenance.length} requests`} />
       </div>
 
       <div className="rounded-xl border bg-card shadow-card">

@@ -9,3 +9,4 @@
 - [x] My Items (employee self-service)
 - [x] Notifications with read/unread
 - [x] Role enforcement in pages and data actions + tests
+- [x] Dark teal/green workspace refresh with minimal icons

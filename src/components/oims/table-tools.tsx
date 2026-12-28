@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { ArrowDown, ArrowUp, ArrowUpDown, Search } from "lucide-react";
+import { ArrowDown, ArrowUp, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -27,12 +27,12 @@ export function sortBy<T>(rows: T[], get: (r: T) => string | number, dir: SortDi
 }
 
 export function SortHead<K extends string>({ label, k, sort, onSort, className }: { label: string; k: K; sort: SortState<K>; onSort: (k: K) => void; className?: string }) {
-  const Icon = sort.key !== k ? ArrowUpDown : sort.dir === "asc" ? ArrowUp : ArrowDown;
+  const Icon = sort.dir === "asc" ? ArrowUp : ArrowDown;
   return (
-    <th className={cn("h-10 px-2 text-left align-middle font-medium text-muted-foreground", className)}>
+    <th className={cn("h-11 px-2 text-left align-middle text-xs font-medium uppercase tracking-wider text-muted-foreground", className)}>
       <button type="button" onClick={() => onSort(k)} className="inline-flex items-center gap-1 hover:text-foreground">
         {label}
-        <Icon className={cn("size-3", sort.key !== k && "opacity-50")} />
+        {sort.key === k && <Icon className="size-3" />}
       </button>
     </th>
   );
@@ -87,7 +87,7 @@ export function Toolbar({ children }: { children: ReactNode }) {
 }
 
 export function Th({ children, className }: { children?: ReactNode; className?: string }) {
-  return <th className={cn("h-10 px-2 text-left align-middle font-medium text-muted-foreground", className)}>{children}</th>;
+  return <th className={cn("h-11 px-2 text-left align-middle text-xs font-medium uppercase tracking-wider text-muted-foreground", className)}>{children}</th>;
 }
 export function Td({ children, className, colSpan }: { children?: ReactNode; className?: string; colSpan?: number }) {
   return (
@@ -101,10 +101,10 @@ export function DataTable({ head, children, className }: { head: ReactNode; chil
   return (
     <div className="relative w-full overflow-x-auto">
       <table className={cn("w-full caption-bottom text-sm [&_td:first-child]:pl-4 [&_th:first-child]:pl-4 [&_td:last-child]:pr-4 [&_th:last-child]:pr-4", className)}>
-        <thead className="[&_tr]:border-b">
+        <thead className="bg-muted/30 [&_tr]:border-b">
           <tr>{head}</tr>
         </thead>
-        <tbody className="[&_tr:last-child]:border-0 [&_tr]:border-b [&_tr]:transition-colors [&_tr:hover]:bg-muted/50">{children}</tbody>
+        <tbody className="[&_tr:last-child]:border-0 [&_tr]:border-b [&_tr]:transition-colors [&_tr:hover]:bg-accent/20">{children}</tbody>
       </table>
     </div>
   );

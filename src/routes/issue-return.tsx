@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ClipboardList, Clock, Download, PackageCheck, PackageMinus, Plus, RotateCcw } from "lucide-react";
+import { ClipboardList, Download, PackageCheck, Plus, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -153,14 +153,13 @@ function Page() {
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Units currently issued" value={s.issues.reduce((t, i) => t + outstanding(i), 0)} hint={`${s.issues.filter((i) => outstanding(i) > 0).length} active records`} icon={PackageMinus} />
-        <StatCard label="Overdue" value={s.issues.filter((i) => issueStatus(i) === "Overdue").length} hint="Past expected return date" icon={Clock} tone="destructive" />
-        <StatCard label="Partially returned" value={s.issues.filter((i) => returnedQty(i) > 0 && outstanding(i) > 0).length} hint="Some units still out" icon={ClipboardList} tone="warning" />
+        <StatCard label="Units currently issued" value={s.issues.reduce((t, i) => t + outstanding(i), 0)} hint={`${s.issues.filter((i) => outstanding(i) > 0).length} active records`} />
+        <StatCard label="Overdue" value={s.issues.filter((i) => issueStatus(i) === "Overdue").length} hint="Past expected return date" tone="destructive" />
+        <StatCard label="Partially returned" value={s.issues.filter((i) => returnedQty(i) > 0 && outstanding(i) > 0).length} hint="Some units still out" tone="warning" />
         <StatCard
           label="Returned this month"
           value={s.issues.reduce((t, i) => t + i.returns.reduce((x, r) => x + (r.date.startsWith(month) ? r.quantity : 0), 0), 0)}
           hint="Units received back"
-          icon={PackageCheck}
           tone="success"
         />
       </div>

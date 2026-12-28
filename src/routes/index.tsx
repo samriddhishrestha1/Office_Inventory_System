@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Bar, BarChart, CartesianGrid, Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { Boxes, CircleCheck, ClipboardList, FileBarChart, PackageOpen, Plus, TriangleAlert, UserPlus } from "lucide-react";
+import { CircleCheck, ClipboardList, PackageOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EmptyState, Panel, StatCard } from "@/components/oims/page";
 import { StatusBadge } from "@/components/oims/status-badge";
@@ -48,37 +48,37 @@ function Dashboard() {
   return (
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Total Inventory Units" value={available + issued + inRepair} hint={`${s.items.length} item types · ${inRepair} under repair`} icon={Boxes} />
-        <StatCard label="Available Items" value={available} hint={`${s.items.filter((i) => i.quantity > 0).length} item types in stock`} icon={CircleCheck} tone="success" />
-        <StatCard label="Issued Items" value={issued} hint={`${activeIssues.length} active issues · ${overdue} overdue`} icon={ClipboardList} tone="info" />
-        <StatCard label="Low Stock Items" value={low.length} hint={`${outOfStock} out of stock · need reorder`} icon={TriangleAlert} tone="warning" />
+        <StatCard label="Total Inventory Units" value={available + issued + inRepair} hint={`${s.items.length} item types · ${inRepair} under repair`} />
+        <StatCard label="Available Items" value={available} hint={`${s.items.filter((i) => i.quantity > 0).length} item types in stock`} tone="success" />
+        <StatCard label="Issued Items" value={issued} hint={`${activeIssues.length} active issues · ${overdue} overdue`} tone="info" />
+        <StatCard label="Low Stock Items" value={low.length} hint={`${outOfStock} out of stock · need reorder`} tone="warning" />
       </div>
 
       <div className="flex flex-wrap gap-2">
         {canInventory && (
           <Button asChild>
             <Link to="/inventory" search={{ new: true }}>
-              <Plus className="size-4" /> Add Inventory
+              Add Inventory
             </Link>
           </Button>
         )}
         {canIssue && (
           <Button variant="outline" asChild>
             <Link to="/issue-return" search={{ new: true }}>
-              <ClipboardList className="size-4" /> Issue Item
+              Issue Item
             </Link>
           </Button>
         )}
         {canEmployees && (
           <Button variant="outline" asChild>
             <Link to="/employees" search={{ new: true }}>
-              <UserPlus className="size-4" /> Add Employee
+              Add Employee
             </Link>
           </Button>
         )}
         <Button variant="outline" asChild>
           <Link to="/reports">
-            <FileBarChart className="size-4" /> Generate Report
+            Generate Report
           </Link>
         </Button>
       </div>
@@ -93,13 +93,13 @@ function Dashboard() {
                 <YAxis tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} tickLine={false} axisLine={false} allowDecimals={false} />
                 <Tooltip
                   cursor={{ fill: "var(--muted)" }}
-                  contentStyle={{ borderRadius: 8, border: "1px solid var(--border)", background: "var(--popover)", fontSize: 12 }}
+                  contentStyle={{ borderRadius: 8, border: "1px solid var(--border)", background: "var(--popover)", color: "var(--foreground)", fontSize: 12 }}
                   labelFormatter={(_, p) => p?.[0]?.payload?.full ?? ""}
                 />
-                <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Bar dataKey="Available" stackId="a" fill="var(--chart-1)" radius={[0, 0, 0, 0]} />
-                <Bar dataKey="Issued" stackId="a" fill="var(--chart-3)" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="Min level" fill="var(--chart-5)" radius={[4, 4, 0, 0]} />
+                <Legend wrapperStyle={{ fontSize: 12, color: "var(--muted-foreground)" }} />
+                <Bar isAnimationActive={false} dataKey="Available" stackId="a" fill="var(--chart-1)" radius={[0, 0, 0, 0]} />
+                <Bar isAnimationActive={false} dataKey="Issued" stackId="a" fill="var(--chart-3)" radius={[4, 4, 0, 0]} />
+                <Bar isAnimationActive={false} dataKey="Min level" fill="var(--chart-5)" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -112,12 +112,12 @@ function Dashboard() {
               <div className="h-48">
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
-                    <Pie data={catData} dataKey="value" nameKey="name" innerRadius={48} outerRadius={78} paddingAngle={2} stroke="var(--card)">
+                    <Pie isAnimationActive={false} data={catData} dataKey="value" nameKey="name" innerRadius={48} outerRadius={78} paddingAngle={2} stroke="var(--card)">
                       {catData.map((_, i) => (
                         <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />
                       ))}
                     </Pie>
-                    <Tooltip contentStyle={{ borderRadius: 8, border: "1px solid var(--border)", background: "var(--popover)", fontSize: 12 }} />
+                    <Tooltip contentStyle={{ borderRadius: 8, border: "1px solid var(--border)", background: "var(--popover)", color: "var(--foreground)", fontSize: 12 }} />
                   </PieChart>
                 </ResponsiveContainer>
               </div>

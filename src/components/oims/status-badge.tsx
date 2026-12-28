@@ -30,11 +30,12 @@ export function StatusBadge({ status, className }: { status: string; className?:
   return (
     <span
       className={cn(
-        "inline-flex whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium",
+        "inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border px-2.5 py-1 text-xs font-medium",
         STYLES[status] ?? "bg-muted text-muted-foreground border-border",
         className,
       )}
     >
+      <span className="size-1.5 rounded-full bg-current" />
       {status}
     </span>
   );

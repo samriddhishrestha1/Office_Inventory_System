@@ -1,4 +1,4 @@
-import { AlertTriangle, ClipboardCheck, ClipboardList, Package } from "lucide-react";
+import { ClipboardList, Package } from "lucide-react";
 import { byId, issueStatus, outstanding, returnedQty, useAppState, type Employee, type Issue, type User } from "@/lib/inventory";
 import { DetailRow, EmptyState, Panel, StatCard } from "./page";
 import { StatusBadge } from "./status-badge";
@@ -59,9 +59,9 @@ export function IssueStats({ issues }: { issues: Issue[] }) {
   const active = issues.filter((i) => outstanding(i) > 0);
   return (
     <div className="grid gap-4 sm:grid-cols-3">
-      <StatCard label="Items currently held" value={active.reduce((t, i) => t + outstanding(i), 0)} hint={`${active.length} active issue records`} icon={Package} />
-      <StatCard label="Overdue" value={active.filter((i) => issueStatus(i) === "Overdue").length} hint="Past expected return date" icon={AlertTriangle} tone="destructive" />
-      <StatCard label="Fully returned" value={issues.filter((i) => outstanding(i) <= 0).length} hint={`${issues.length} issue records in total`} icon={ClipboardCheck} tone="success" />
+      <StatCard label="Items currently held" value={active.reduce((t, i) => t + outstanding(i), 0)} hint={`${active.length} active issue records`} />
+      <StatCard label="Overdue" value={active.filter((i) => issueStatus(i) === "Overdue").length} hint="Past expected return date" tone="destructive" />
+      <StatCard label="Fully returned" value={issues.filter((i) => outstanding(i) <= 0).length} hint={`${issues.length} issue records in total`} tone="success" />
     </div>
   );
 }

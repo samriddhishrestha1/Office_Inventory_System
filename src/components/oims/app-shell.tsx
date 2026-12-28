@@ -1,23 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import {
-  Bell,
-  Boxes,
-  ClipboardList,
-  FileBarChart,
-  FolderTree,
-  LayoutDashboard,
-  LogOut,
-  Menu,
-  Package,
-  Search,
-  Settings,
-  ShieldAlert,
-  TriangleAlert,
-  User,
-  Users,
-  Wrench,
-} from "lucide-react";
+import { Bell, Menu, Package, Search, ShieldAlert } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -33,16 +16,16 @@ import { cn } from "@/lib/utils";
 import { canAccess, homeFor, notificationsFor, store, useAppState, useCurrentUser } from "@/lib/inventory";
 
 export const NAV = [
-  { to: "/", label: "Dashboard", icon: LayoutDashboard },
-  { to: "/inventory", label: "Inventory", icon: Boxes },
-  { to: "/categories", label: "Categories", icon: FolderTree },
-  { to: "/employees", label: "Employees", icon: Users },
-  { to: "/issue-return", label: "Issue & Return", icon: ClipboardList },
-  { to: "/maintenance", label: "Maintenance", icon: Wrench },
-  { to: "/stock-alerts", label: "Stock Alerts", icon: TriangleAlert },
-  { to: "/reports", label: "Reports", icon: FileBarChart },
-  { to: "/my-items", label: "My Items", icon: User },
-  { to: "/settings", label: "Settings", icon: Settings },
+  { to: "/", label: "Dashboard" },
+  { to: "/inventory", label: "Inventory" },
+  { to: "/categories", label: "Categories" },
+  { to: "/employees", label: "Employees" },
+  { to: "/issue-return", label: "Issue & Return" },
+  { to: "/maintenance", label: "Maintenance" },
+  { to: "/stock-alerts", label: "Stock Alerts" },
+  { to: "/reports", label: "Reports" },
+  { to: "/my-items", label: "My Items" },
+  { to: "/settings", label: "Settings" },
 ] as const;
 
 const isActive = (to: string, path: string) => (to === "/" ? path === "/" : path === to || path.startsWith(to + "/"));
@@ -62,27 +45,27 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const items = NAV.filter((n) => user && canAccess(user.role, n.to));
   return (
     <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
-      <div className="flex items-center gap-3 border-b border-sidebar-border px-5 py-5">
-        <div className="grid size-9 place-items-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
+      <div className="flex items-center gap-3 border-b border-sidebar-border px-5 py-6">
+        <div className="grid size-9 shrink-0 place-items-center rounded-md bg-primary text-primary-foreground">
           <Package className="size-5" />
         </div>
-        <div className="leading-tight">
-          <div className="text-sm font-semibold text-sidebar-primary">Office Inventory</div>
-          <div className="text-xs opacity-70">Management System</div>
+        <div className="min-w-0 leading-tight">
+          <div className="truncate text-sm font-bold uppercase tracking-wider text-sidebar-primary">Office Inventory</div>
+          <div className="mt-1 text-xs text-sidebar-foreground">Management System</div>
         </div>
       </div>
-      <nav className="flex-1 space-y-1 overflow-y-auto p-3">
+      <div className="px-5 pb-2 pt-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-sidebar-foreground/60">Workspace</div>
+      <nav className="flex-1 space-y-1 overflow-y-auto px-3 pb-3">
         {items.map((n) => (
           <Link
             key={n.to}
             to={n.to}
             onClick={onNavigate}
             className={cn(
-              "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
-              isActive(n.to, path) && "bg-sidebar-accent text-sidebar-accent-foreground",
+              "block rounded-md border-l-2 border-transparent px-4 py-2.5 text-sm font-medium transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+              isActive(n.to, path) && "border-primary bg-sidebar-accent text-sidebar-accent-foreground",
             )}
           >
-            <n.icon className="size-4" />
             {n.label}
           </Link>
         ))}
@@ -90,9 +73,8 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
       <div className="border-t border-sidebar-border p-3">
         <button
           onClick={logout}
-          className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+          className="w-full rounded-md px-4 py-2.5 text-left text-sm font-medium hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
         >
-          <LogOut className="size-4" />
           Logout
         </button>
       </div>
@@ -116,7 +98,7 @@ function NotificationBell({ className }: { className?: string }) {
   const unread = list.filter((n) => !state.readIds.includes(n.id));
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className={cn("relative rounded-lg p-2 hover:bg-muted", className)} aria-label="Notifications">
+      <DropdownMenuTrigger className={cn("relative rounded-md p-2 hover:bg-accent hover:text-accent-foreground", className)} aria-label="Notifications">
         <Bell className="size-5" />
         {unread.length > 0 && (
           <span className="absolute -right-0.5 -top-0.5 grid size-5 place-items-center rounded-full bg-destructive text-[10px] font-semibold text-destructive-foreground">
@@ -192,24 +174,24 @@ export function AppShell({ children }: { children: ReactNode }) {
     .slice(0, 2);
 
   return (
-    <div className="min-h-screen bg-background">
-      <aside className="fixed inset-y-0 left-0 hidden w-64 print:hidden lg:block">
+    <div className="workspace-surface min-h-screen text-foreground">
+      <aside className="fixed inset-y-0 left-0 hidden w-60 print:hidden lg:block">
         <SidebarNav />
       </aside>
       <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-        <SheetContent side="left" className="w-64 border-0 p-0">
+        <SheetContent side="left" className="w-60 border-0 p-0">
           <SheetTitle className="sr-only">Menu</SheetTitle>
           <SidebarNav onNavigate={() => setMenuOpen(false)} />
         </SheetContent>
       </Sheet>
-      <div className="lg:pl-64 print:pl-0">
-        <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b bg-card/95 px-4 backdrop-blur print:hidden md:px-6">
+      <div className="lg:pl-60 print:pl-0">
+        <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b bg-background/85 px-4 backdrop-blur print:hidden md:px-6">
           <button className="lg:hidden" onClick={() => setMenuOpen(true)} aria-label="Open menu">
             <Menu className="size-5" />
           </button>
           <div className="min-w-0">
             <div className="text-xs text-muted-foreground">
-              Home{current && current.to !== "/" ? ` / ${current.label}` : ""}
+              Workspace{current && current.to !== "/" ? ` / ${current.label}` : ""}
             </div>
             <h1 className="truncate text-base font-semibold">{current?.label ?? "Page"}</h1>
           </div>
@@ -223,7 +205,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             >
               <div className="relative">
                 <Search className="absolute left-3 top-2.5 size-4 text-muted-foreground" />
-                <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search inventory…" className="w-72 pl-9" aria-label="Search inventory" />
+                <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search inventory…" className="w-72 bg-card/60 pl-9" aria-label="Search inventory" />
               </div>
             </form>
           )}
@@ -245,7 +227,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </DropdownMenuContent>
           </DropdownMenu>
         </header>
-        <main className="p-4 md:p-6 print:p-0">
+        <main className="mx-auto w-full max-w-[1600px] p-4 md:p-6 print:max-w-none print:p-0">
           {allowed ? (
             children
           ) : (

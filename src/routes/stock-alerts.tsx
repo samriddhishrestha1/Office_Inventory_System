@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { CircleCheck, Download, PackagePlus, PackageX, TriangleAlert } from "lucide-react";
+import { CircleCheck, Download, PackagePlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { EmptyState, PageHeader, StatCard } from "@/components/oims/page";
@@ -73,9 +73,9 @@ function StockAlertsPage() {
         }
       />
       <div className="grid gap-4 sm:grid-cols-3">
-        <StatCard label="Out of stock" value={count("Out of Stock")} hint="No units left" icon={PackageX} tone="destructive" />
-        <StatCard label="Critical" value={count("Critical")} hint="At or below half the minimum" icon={TriangleAlert} tone="destructive" />
-        <StatCard label="Low stock" value={count("Low Stock")} hint="At or below the minimum" icon={TriangleAlert} tone="warning" />
+        <StatCard label="Out of stock" value={count("Out of Stock")} hint="No units left" tone="destructive" />
+        <StatCard label="Critical" value={count("Critical")} hint="At or below half the minimum" tone="destructive" />
+        <StatCard label="Low stock" value={count("Low Stock")} hint="At or below the minimum" tone="warning" />
       </div>
       <div className="rounded-xl border bg-card shadow-card">
         <Toolbar>
