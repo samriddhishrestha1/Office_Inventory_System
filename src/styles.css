@@ -123,46 +123,6 @@
   --gradient-workspace: radial-gradient(ellipse 70% 45% at 85% 0%, oklch(70% 0.16 155 / 0.16), transparent 70%), radial-gradient(ellipse 50% 40% at 0% 100%, oklch(55% 0.1 210 / 0.08), transparent 75%);
 }
 
-/* Preserve the original sign-in screen while the signed-in workspace uses the new theme. */
-.login-legacy {
-  color-scheme: light;
-  background-color: var(--background);
-  color: var(--foreground);
-  --background: oklch(97.5% 0.004 250);
-  --foreground: oklch(22% 0.04 262);
-  --card: oklch(100% 0 0);
-  --card-foreground: oklch(22% 0.04 262);
-  --popover: oklch(100% 0 0);
-  --popover-foreground: oklch(22% 0.04 262);
-  --primary: oklch(30% 0.09 262);
-  --primary-foreground: oklch(98% 0.005 250);
-  --secondary: oklch(95% 0.015 250);
-  --secondary-foreground: oklch(30% 0.09 262);
-  --muted: oklch(95.5% 0.006 250);
-  --muted-foreground: oklch(52% 0.03 258);
-  --accent: oklch(94% 0.03 250);
-  --accent-foreground: oklch(32% 0.1 260);
-  --destructive: oklch(58% 0.21 25);
-  --destructive-foreground: oklch(98% 0 0);
-  --success: oklch(60% 0.14 155);
-  --success-foreground: oklch(98% 0 0);
-  --warning: oklch(72% 0.16 65);
-  --warning-foreground: oklch(22% 0.04 262);
-  --info: oklch(55% 0.13 255);
-  --border: oklch(91% 0.01 255);
-  --input: oklch(90% 0.012 255);
-  --ring: oklch(55% 0.13 258);
-  --sidebar: oklch(24% 0.07 263);
-  --sidebar-foreground: oklch(86% 0.02 255);
-  --sidebar-primary: oklch(98% 0.005 250);
-  --sidebar-primary-foreground: oklch(24% 0.07 263);
-  --sidebar-accent: oklch(32% 0.08 262);
-  --sidebar-accent-foreground: oklch(98% 0.005 250);
-  --sidebar-border: oklch(32% 0.06 262);
-  --sidebar-ring: oklch(55% 0.13 258);
-  --card-shadow: 0 1px 2px oklch(22% 0.04 262 / 0.04), 0 1px 3px oklch(22% 0.04 262 / 0.06);
-}
-
 @utility workspace-surface {
   background-color: var(--background);
   background-image: var(--gradient-workspace);

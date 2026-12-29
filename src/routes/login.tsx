@@ -40,8 +40,8 @@ function LoginPage() {
   }
 
   return (
-    <div className="login-legacy grid min-h-screen lg:grid-cols-2">
-      <div className="hidden flex-col justify-between bg-sidebar p-10 text-sidebar-foreground lg:flex">
+    <div className="workspace-surface grid min-h-screen grid-cols-[minmax(0,1fr)] text-foreground lg:grid-cols-2">
+      <div className="hidden flex-col justify-between border-r border-sidebar-border bg-sidebar/60 p-10 text-sidebar-foreground lg:flex">
         <div className="flex items-center gap-3">
           <div className="grid size-10 place-items-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
             <Package className="size-5" />
@@ -60,14 +60,14 @@ function LoginPage() {
       </div>
       <div className="flex items-center justify-center p-6">
         <form
-          className="w-full max-w-sm space-y-4"
+          className="w-full max-w-md space-y-5 rounded-xl border bg-card/90 p-6 shadow-card sm:p-8"
           onSubmit={(e) => {
             e.preventDefault();
             signIn(username, password);
           }}
         >
           <div>
-            <h1 className="text-2xl font-semibold">Sign in</h1>
+            <h1 className="text-2xl font-semibold tracking-tight">Sign in</h1>
             <p className="text-sm text-muted-foreground">Use your institution account.</p>
           </div>
           <Field id="u" label="Username">
@@ -100,7 +100,7 @@ function LoginPage() {
             <p className="mb-2 text-xs font-medium text-muted-foreground">Demo accounts</p>
             <div className="grid gap-2">
               {DEMO.map(([label, u, p]) => (
-                <Button key={u} type="button" variant="outline" size="sm" className="justify-between" onClick={() => signIn(u, p)}>
+                <Button key={u} type="button" variant="outline" size="sm" className="h-auto flex-col items-start justify-between gap-1 py-2 sm:flex-row sm:items-center" onClick={() => signIn(u, p)}>
                   <span>{label}</span>
                   <span className="font-mono text-xs text-muted-foreground">
                     {u} / {p}
