@@ -1,4 +1,5 @@
 import mysql, { type Pool, type PoolConnection } from "mysql2/promise";
+import { env } from "node:process";
 
 let pool: Pool | undefined;
 
@@ -11,7 +12,7 @@ export function getDb(): Pool {
       if (!process.env[key]) throw new Error(`Missing required environment variable: ${key}`);
     }
     pool = mysql.createPool({
-      host: process.env.DATABASE_HOST,
+      host: env.DATABASE_HOST,
       port: Number(process.env.DATABASE_PORT ?? 3306),
       database: process.env.DATABASE_NAME,
       user: process.env.DATABASE_USER,
