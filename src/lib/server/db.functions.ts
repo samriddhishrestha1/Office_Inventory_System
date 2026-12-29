@@ -1,9 +1,10 @@
 import { createServerFn } from "@tanstack/react-start";
+import { env } from "node:process";
 import { getDb } from "./db";
 
 /** A safe local-development check; it never returns credentials or query data. */
 export const checkDatabaseConnection = createServerFn({ method: "GET" }).handler(async () => {
-  if (process.env.NODE_ENV === "production") {
+  if (env.NODE_ENV === "production") {
     throw new Error("The database diagnostic is available only during local development.");
   }
 
