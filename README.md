@@ -1,14 +1,21 @@
-# Welcome to your Lovable project
+# Office Orbit Stockwatch
+
+https://office-orbit-inventory.lovable.app/login
+this is the website you made so far
+
+Develop it in this workspace, preserving the current login page, styling, and data store while completing the missing modules.
 
 This project was built with [Lovable](https://lovable.dev).
 
+**Live app**: https://office-orbit-stockwatch.lovable.app
+
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/b343fde3-450f-4e4c-9a96-0ffebe9263dc).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +27,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
