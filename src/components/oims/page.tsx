@@ -2,7 +2,15 @@ import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export function PageHeader({ title, description, actions }: { title: string; description?: ReactNode; actions?: ReactNode }) {
+export function PageHeader({
+  title,
+  description,
+  actions,
+}: {
+  title: string;
+  description?: ReactNode;
+  actions?: ReactNode;
+}) {
   return (
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3 print:hidden">
       <div>
@@ -28,7 +36,9 @@ export function Panel({
   bodyClassName?: string;
 }) {
   return (
-    <section className={cn("rounded-lg border bg-card/95 text-card-foreground shadow-card", className)}>
+    <section
+      className={cn("rounded-lg border bg-card/95 text-card-foreground shadow-card", className)}
+    >
       {(title || action) && (
         <div className="flex items-center justify-between gap-2 px-5 pt-5">
           {title && <h3 className="text-sm font-semibold">{title}</h3>}
@@ -58,6 +68,7 @@ export function StatCard({
     destructive: "bg-destructive",
     info: "bg-info",
   };
+
   return (
     <div className="rounded-lg border bg-card p-5 shadow-card">
       <div className={cn("mb-4 h-1 w-10 rounded-full", tones[tone])} />
@@ -68,12 +79,24 @@ export function StatCard({
   );
 }
 
-export function EmptyState({ icon: Icon, title, description, action }: { icon: LucideIcon; title: string; description?: string; action?: ReactNode }) {
+export function EmptyState({
+  icon: Icon,
+  title,
+  description,
+  action,
+}: {
+  icon?: LucideIcon;
+  title: string;
+  description?: string;
+  action?: ReactNode;
+}) {
   return (
     <div className="flex flex-col items-center justify-center px-4 py-12 text-center">
-      <div className="mb-3 grid size-12 place-items-center rounded-full bg-muted text-muted-foreground">
-        <Icon className="size-6" />
-      </div>
+      {Icon && (
+        <div className="mb-3 grid size-12 place-items-center rounded-full bg-muted text-muted-foreground">
+          <Icon className="size-6" />
+        </div>
+      )}
       <p className="font-medium">{title}</p>
       {description && <p className="mt-1 max-w-sm text-sm text-muted-foreground">{description}</p>}
       {action && <div className="mt-4">{action}</div>}
